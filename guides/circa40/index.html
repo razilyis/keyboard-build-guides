@@ -1,0 +1,92 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Circa40 Build Guide</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header class="site"><a class="brand" href="../../" style="color:inherit;text-decoration:none">Keyboard Build Guides</a><span class="draft">Circa40 初稿・写真追加予定</span></header>
+<main>
+<div class="hero"><div><div class="eyebrow">SPLIT KEYBOARD WITH TRACKBALL</div><h1>Circa40</h1><p class="lead">42キーの左右分割キーボード。右手親指位置に19mmトラックボールを備え、XIAO nRF52840 PlusとZMKで無線接続します。</p>
+<div class="specs"><span class="spec">42キー</span><span class="spec">左右分割</span><span class="spec">19mmトラックボール</span><span class="spec">PMW3610</span><span class="spec">Bluetooth / USB</span></div>
+<p><a href="https://github.com/razilyis/zmk-config-Circa40">ファームウェア（GitHub）</a></p></div>
+<img src="images/completed.jpg" alt="Circa40完成写真"></div>
+
+<div class="warning"><strong>最初に確認：FFCケーブルは必ずAタイプを使ってください。</strong><br>0.5mmピッチ・6極・100mmのAタイプ（両端の接点が同じ面）が必要です。Bタイプを使うとGNDと3.3Vが入れ替わり、電源逆接になります。</div>
+
+<div class="layout"><nav class="steps"><strong>工程</strong>
+<a href="#parts">1. 部品照合</a><a href="#tools">2. 工具と注意</a><a href="#pcb">3. 基板へのはんだ付け</a><a href="#trackball">4. トラックボール</a><a href="#case">5. ケース組み立て</a><a href="#switches">6. スイッチとキーキャップ</a><a href="#firmware">7. ファームウェア</a><a href="#check">8. 完成確認</a><a href="#trouble">トラブル対処</a></nav>
+<div>
+
+<section class="step" id="parts"><h2>1. 部品照合</h2><p>組み立て前に、キット同梱品と別途用意する部品を確認してください。</p>
+<h3>別途用意するもの</h3><table><tr><th>部品</th><th>仕様</th><th>数量</th><th>備考</th></tr>
+<tr><td>ダイオード</td><td>1N4148W（SOD-123）</td><td class="qty">42</td><td><a href="https://shop.yushakobo.jp/products/a0800di-02-100">購入先候補</a></td></tr>
+<tr><td>キーソケット</td><td>Kailh CPG135001S30<br><strong>Chocロープロファイル用</strong></td><td class="qty">42</td><td>MX用ではありません。<a href="https://shop.yushakobo.jp/products/a01ps?variant=37665172553889">購入先候補</a></td></tr>
+<tr><td>キースイッチ</td><td>Kailh Choc V2またはLofree推奨</td><td class="qty">42</td><td>好みのものを選んでください</td></tr>
+<tr><td>キーキャップ</td><td>1u×39、1.25u×2、1.75u×1</td><td class="qty">42</td><td>1.25uはTAB・ENTER、1.75uはSHIFT</td></tr>
+<tr><td>MCU</td><td>XIAO nRF52840 Plus</td><td class="qty">2</td><td>通常のXIAO nRF52840とは端子配置が異なります</td></tr>
+<tr><td>バッテリー</td><td>LiPo 502030、250mAh</td><td class="qty">2</td><td>キット付属品は動作確認用です。常用バッテリーは左右各1個を用意してください</td></tr></table>
+<p>キーキャップの使用例：Chosfox Init40 LAK Original Keycap Set（<a href="https://shop.talpkeyboard.com/products/chosfox-init40-lak-keycapset-white">ホワイト</a>／<a href="https://shop.talpkeyboard.com/products/chosfox-init40-lak-keycapset-gray">グレー</a>）</p>
+
+<h3>キット同梱品</h3><table><tr><th>部品</th><th>仕様</th><th>数量</th><th>備考</th></tr>
+<tr><td>メイン基板</td><td>Circa40左手・右手</td><td class="qty">各1</td><td>電子部品は裏面実装</td></tr>
+<tr><td>ケース一式</td><td>Circa40 ver.1 Case Rev2</td><td class="qty">1式</td><td>ケース、スイッチプレート、スライダーノブ、センサー基板用部品、トラックボールホルダーなど9点</td></tr>
+<tr><td>PMW3610センサー基板</td><td>PMW3610DM-SUDU搭載</td><td class="qty">1</td><td><span class="todo">実装済みかどうか要確認</span></td></tr>
+<tr><td>FFCコネクタ</td><td>Hirose FH12-6S-0.5SH</td><td class="qty">2</td><td>右手基板とセンサー基板に各1個</td></tr>
+<tr><td>FFCケーブル</td><td>0.5mmピッチ、6極、Aタイプ、100mm</td><td class="qty">1</td><td><strong>Bタイプ使用不可</strong></td></tr>
+<tr><td>スライドスイッチ</td><td>MSK-12C02</td><td class="qty">2</td><td>左右の電源用</td></tr>
+<tr><td>バッテリーコネクタ</td><td>JST SM02B-GHS-TB</td><td class="qty">2</td><td>左右各1個</td></tr>
+<tr><td>皿ねじ</td><td>M2×8mm</td><td class="qty">8</td><td>左右各4個</td></tr>
+<tr><td>インサートナット</td><td>M2×L4mm×OD3mm</td><td class="qty">8</td><td>左右各4個</td></tr>
+<tr><td>防振ゴム</td><td>M2×6.6、黒、硬度45A</td><td class="qty">8</td><td>左右各4個</td></tr>
+<tr><td>マグネット</td><td>ネオジム、φ6×3mm</td><td class="qty">8</td><td>ダイソー「超強力マグネットミニ 8コ入」</td></tr>
+<tr><td>トラックボール用ねじ</td><td>M1.4×5mm</td><td class="qty">5</td><td></td></tr>
+<tr><td>ベアリング</td><td>内径5×外径10×幅4mm</td><td class="qty">3</td><td>625相当</td></tr>
+<tr><td>トラックボール</td><td>19mm POM球またはPTFE球</td><td class="qty">1</td><td>どちらも動作確認済み</td></tr></table>
+<div class="photo-slot">写真追加予定：部品一式</div></section>
+
+<section class="step" id="tools"><h2>2. 工具と注意</h2><ul><li>はんだごて、はんだ、ピンセット</li><li>M2ねじとM1.4ねじに合うドライバー</li><li>必要に応じてテスター</li></ul>
+<p>電子部品は左右基板の裏面に実装します。バッテリーを接続する前に、はんだブリッジや部品の向きを確認してください。</p>
+<div class="warning"><strong>SW45とD43は実装しません。</strong><br>トラックボール構成では、右手のSW45位置にソケットとキースイッチを取り付けず、対応するD43にもダイオードを実装しません。</div></section>
+
+<section class="step" id="pcb"><h2>3. 基板へのはんだ付け</h2><ol>
+<li>左右基板を確認し、部品を実装する裏面を上に向ける。</li>
+<li>ダイオード42個を実装する。左手21個、右手21個。D43は空ける。</li>
+<li>ロープロファイル用キーソケット42個を実装する。SW45は空ける。</li>
+<li>スライドスイッチ、バッテリーコネクタ、右手のFFCコネクタを実装する。</li>
+<li>XIAO nRF52840 Plusを左右基板へ取り付ける。</li>
+<li>バッテリー接続前に、極性とショートがないか確認する。</li></ol>
+<div class="photo-slot">写真追加予定：ダイオードとソケットの向き／XIAO取り付け／バッテリー極性</div>
+<p class="todo">要確認：はんだ付けの推奨順序、ダイオードの向き表示、XIAOの取り付け方法、バッテリーのプラグと極性。</p></section>
+
+<section class="step" id="trackball"><h2>4. トラックボール</h2><ol>
+<li>PMW3610センサー基板をトレイとキーパーで固定する。</li>
+<li>ベアリング3個とM1.4×5mmねじ5本でトラックボール部を組み立てる。</li>
+<li>右手基板とセンサー基板を、AタイプFFCケーブルで接続する。</li>
+<li>19mmのPOM球またはPTFE球を取り付ける。</li></ol>
+<div class="warning"><strong>FFCケーブルはAタイプ必須です。</strong> Bタイプでは電源が逆接します。接続前に、両端の接点が同じ面にあることを確認してください。</div>
+<div class="photo-slot">写真追加予定：センサー基板、FFCの表裏と取り回し、ベアリング位置</div></section>
+
+<section class="step" id="case"><h2>5. ケース組み立て</h2><p>ケース一式は、左右ケース、左右スイッチプレート、左右スライダーノブ、PMW3610基板用keeper／tray、19mmトラックボールホルダーの9点です。</p>
+<img src="images/case-rev2.png" alt="Circa40ケース部品" style="width:100%;border-radius:14px">
+<ol><li>インサートナットを左右各4個取り付ける。</li><li>マグネット8個を取り付ける。</li><li>基板とバッテリーをケースへ収める。</li><li>防振ゴムとM2×8mm皿ねじを左右各4個使って固定する。</li><li>電源スライダーノブがスムーズに動くか確認する。</li></ol>
+<div class="photo-slot">写真追加予定：インサートナット、防振ゴム、マグネットの位置と磁極、ケースを閉じる工程</div>
+<p class="todo">要確認：各部品の正確な取り付け位置、接着方法、ねじの締め方。</p></section>
+
+<section class="step" id="switches"><h2>6. スイッチとキーキャップ</h2><p>キースイッチ42個を取り付けます。キーキャップは1u×39、1.25u×2（TAB・ENTER）、1.75u×1（SHIFT）です。</p>
+<div class="photo-slot">写真追加予定：スイッチプレートへの取り付けとキーキャップ配置</div></section>
+
+<section class="step" id="firmware"><h2>7. ファームウェア</h2><p>右手がCentral、左手がPeripheralです。初回は左右それぞれに対応するUF2を書き込んでください。</p>
+<ul><li>左手：<code>circa40-left.uf2</code></li><li>右手：<code>circa40-right-central.uf2</code></li></ul>
+<p><code>circa40-settings-reset.uf2</code>はペアリング初期化専用、<code>circa40-right-logging.uf2</code>は切り分け用です。通常は書き込みません。</p>
+<p>書き込み後、左右両方の電源を入れて接続を確認します。詳しくは<a href="https://github.com/razilyis/zmk-config-Circa40">ファームウェアリポジトリ</a>を参照してください。</p></section>
+
+<section class="step" id="check"><h2>8. 完成確認</h2><ul class="checklist">
+<li><label><input type="checkbox">左右42キーすべて入力できる</label></li>
+<li><label><input type="checkbox">TAB・ENTER・SHIFTの幅広キーキャップが正しい</label></li>
+<li><label><input type="checkbox">トラックボールでカーソルが動く</label></li>
+<li><label><input type="checkbox">左右の電源スイッチが動作する</label></li>
+<li><label><input type="checkbox">USBとBluetoothで接続できる</label></li>
+<li><label><input type="checkbox">FFCケーブルが挟まっていない</label></li>
+<li><label><input type="checkbox">ケースやねじに緩みがない</label></li></ul></section>
+
+<section class="step" id="trouble"><h2>トラブル対処</h2>
+<h3>左右が接続しない</h3><p>左右両方の電源と、書き込んだUF2が左右で入れ替わっていないか確認してください。改善しない場合は、ファームウェアリポジトリの手順に従ってsettings-resetを検討してください。</p>
+<h3>トラックボールが動かない</h3><p>FFCケーブルがAタイプであること、コネクタへまっすぐ入っていること、センサー基板の向きを確認してください。</p>
+<h3>特定のキーだけ入力できない</h3><p>該当キーのダイオードとソケットのはんだ、キースイッチの差し込みを確認してください。</p></section>
+
+</div></div></main><footer>Circa40 Build Guide — draft</footer></body></html>
