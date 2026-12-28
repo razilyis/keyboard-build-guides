@@ -6,7 +6,7 @@
 <p><a href="https://github.com/razilyis/zmk-config-Circa40">ファームウェア（GitHub）</a></p></div>
 <img src="images/completed.jpg" alt="Circa40完成写真"></div>
 
-<div class="warning"><strong>最初に確認：FFCケーブルは必ずAタイプを使ってください。</strong><br>0.5mmピッチ・6極・100mmのAタイプ（両端の接点が同じ面）が必要です。Bタイプを使うとGNDと3.3Vが入れ替わり、電源逆接になります。</div>
+<div class="warning"><strong>最初に確認：FFCケーブルは必ずBタイプを使ってください。</strong><br>0.5mmピッチ・6極・100mmのBタイプ（両端の接点が反対の面）が必要です。Aタイプを使うとGNDと3.3Vが入れ替わり、電源逆接になります。</div>
 
 <div class="layout"><nav class="steps"><strong>工程</strong>
 <a href="#parts">1. 部品照合</a><a href="#tools">2. 工具と注意</a><a href="#pcb">3. 基板へのはんだ付け</a><a href="#trackball">4. トラックボール</a><a href="#case">5. ケース組み立て</a><a href="#switches">6. スイッチとキーキャップ</a><a href="#firmware">7. ファームウェア</a><a href="#check">8. 完成確認</a><a href="#trouble">トラブル対処</a></nav>
@@ -27,7 +27,7 @@
 <tr><td>ケース一式</td><td>Circa40 ver.1 Case Rev2</td><td class="qty">1式</td><td>ケース、スイッチプレート、スライダーノブ、センサー基板用部品、トラックボールホルダーなど9点</td></tr>
 <tr><td>PMW3610センサー基板</td><td>PMW3610DM-SUDU搭載</td><td class="qty">1</td><td><span class="todo">実装済みかどうか要確認</span></td></tr>
 <tr><td>FFCコネクタ</td><td>Hirose FH12-6S-0.5SH</td><td class="qty">2</td><td>右手基板とセンサー基板に各1個</td></tr>
-<tr><td>FFCケーブル</td><td>0.5mmピッチ、6極、Aタイプ、100mm</td><td class="qty">1</td><td><strong>Bタイプ使用不可</strong></td></tr>
+<tr><td>FFCケーブル</td><td>0.5mmピッチ、6極、Bタイプ、100mm</td><td class="qty">1</td><td><strong>Aタイプ使用不可</strong></td></tr>
 <tr><td>スライドスイッチ</td><td>MSK-12C02</td><td class="qty">2</td><td>左右の電源用</td></tr>
 <tr><td>バッテリーコネクタ</td><td>JST SM02B-GHS-TB</td><td class="qty">2</td><td>左右各1個</td></tr>
 <tr><td>皿ねじ</td><td>M2×8mm</td><td class="qty">8</td><td>左右各4個</td></tr>
@@ -56,9 +56,9 @@
 <section class="step" id="trackball"><h2>4. トラックボール</h2><ol>
 <li>PMW3610センサー基板をトレイとキーパーで固定する。</li>
 <li>ベアリング3個とM1.4×5mmねじ5本でトラックボール部を組み立てる。</li>
-<li>右手基板とセンサー基板を、AタイプFFCケーブルで接続する。</li>
+<li>右手基板とセンサー基板を、BタイプFFCケーブルで接続する。</li>
 <li>19mmのPOM球またはPTFE球を取り付ける。</li></ol>
-<div class="warning"><strong>FFCケーブルはAタイプ必須です。</strong> Bタイプでは電源が逆接します。接続前に、両端の接点が同じ面にあることを確認してください。</div>
+<div class="warning"><strong>FFCケーブルはBタイプ必須です。</strong> Aタイプでは電源が逆接します。接続前に、両端の接点が反対の面にあることを確認してください。</div>
 <div class="photo-slot">写真追加予定：センサー基板、FFCの表裏と取り回し、ベアリング位置</div></section>
 
 <section class="step" id="case"><h2>5. ケース組み立て</h2><p>ケース一式は、左右ケース、左右スイッチプレート、左右スライダーノブ、PMW3610基板用keeper／tray、19mmトラックボールホルダーの9点です。</p>
@@ -86,7 +86,7 @@
 
 <section class="step" id="trouble"><h2>トラブル対処</h2>
 <h3>左右が接続しない</h3><p>左右両方の電源と、書き込んだUF2が左右で入れ替わっていないか確認してください。改善しない場合は、ファームウェアリポジトリの手順に従ってsettings-resetを検討してください。</p>
-<h3>トラックボールが動かない</h3><p>FFCケーブルがAタイプであること、コネクタへまっすぐ入っていること、センサー基板の向きを確認してください。</p>
+<h3>トラックボールが動かない</h3><p>FFCケーブルがBタイプであること、コネクタへまっすぐ入っていること、センサー基板の向きを確認してください。</p>
 <h3>特定のキーだけ入力できない</h3><p>該当キーのダイオードとソケットのはんだ、キースイッチの差し込みを確認してください。</p></section>
 
 </div></div></main><footer>Circa40 Build Guide — draft</footer></body></html>
